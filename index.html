@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f0e6">
+<title>SOAK · Join the waitlist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE friendly, quick: a guest at the door on their phone
+   IDEA a membership you carry on your phone: verify once by SMS, then a chocolate card with the tan SOAK mark
+   COLOUR cream #f5f0e6 (the logo's own ground), card white, logo tan #d0a173, chocolate #4a2c1d, ink #2a1f18
+   TYPE Barlow Condensed for names and numbers, Barlow for text
+   LAYOUT logo band, one step at a time in the white card below */
+:root{--wall:#f5f0e6;--card:#fffdf9;--ink:#2a1f18;--mute:#6f6157;--line:#e2d8ca;--choc:#4a2c1d;--tan:#c9965f;--item:44px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;min-height:100svh;background:var(--wall)}
+[hidden]{display:none !important}
+.band{padding:calc(34px + env(safe-area-inset-top,0px)) 20px 56px;color:var(--choc);text-align:center}
+.logo{display:block;width:min(240px,64vw);height:auto;margin:0 auto}
+.logoTxt{font:700 56px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;margin:0;color:var(--tan)}
+.band p{margin:14px auto 0;font-size:17px;font-weight:500;max-width:30em}
+.card{background:var(--card);border-radius:22px 22px 0 0;margin-top:-36px;box-shadow:0 -6px 24px rgba(74,44,29,.08);padding:24px 20px calc(32px + env(safe-area-inset-bottom,0px));min-height:calc(100svh - 150px)}
+.wrap{max-width:460px;margin:0 auto}
+form{display:grid;gap:16px}
+h2.step{font:700 26px/1.15 "Barlow Condensed",sans-serif;margin:0}
+.hint{color:var(--mute);margin:-8px 0 0;font-size:15px}
+label,.lbl{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+input[type=text],input[type=tel],input[type=date]{width:100%;font:500 18px Barlow,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;min-height:54px;padding:0 14px}
+#code{font:700 30px "Barlow Condensed",sans-serif;letter-spacing:.4em;text-align:center}
+input:focus-visible,button:focus-visible,.wheel:focus-visible,a:focus-visible{outline:3px solid var(--choc);outline-offset:2px}
+.wheels{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wbox{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 10px 8px;text-align:center}
+.wbox .lbl{font-size:14px;margin-bottom:4px}
+.wheelWrap{position:relative;height:calc(var(--item) * 3)}
+.wheelWrap::before{content:"";position:absolute;left:6px;right:6px;top:var(--item);height:var(--item);border-radius:10px;background:#f4ebdf;pointer-events:none}
+.wheelWrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#fff,rgba(255,255,255,0) 34%,rgba(255,255,255,0) 66%,#fff)}
+.wheel{position:relative;height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.wheel::-webkit-scrollbar{display:none}
+.wheel div{height:var(--item);display:flex;align-items:center;justify-content:center;scroll-snap-align:center;font:700 26px/1 "Barlow Condensed",sans-serif;color:#9aa4a7;user-select:none}
+.wheel div.on{color:var(--ink);font-size:30px}
+.wheel .pad{scroll-snap-align:none}
+.total{font-size:15px;color:var(--mute);text-align:center}
+.err{color:#c2381c;font-weight:600;min-height:1.3em;margin:0}
+.go{font:700 19px Barlow,sans-serif;min-height:58px;border:0;border-radius:14px;background:var(--choc);color:#fff;cursor:pointer;width:100%}
+.go:disabled{opacity:.6}
+.link{font:600 15px Barlow,sans-serif;background:none;border:0;color:var(--choc);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 4px;min-height:44px}
+.link:disabled{color:var(--mute);text-decoration:none;cursor:default}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--mute);text-align:center;margin:0}
+.test{background:#fff4d6;border:1.5px dashed #c99a2e;border-radius:12px;padding:10px 12px;font-size:15px;margin:0}
+.test b{font:700 22px "Barlow Condensed",sans-serif;letter-spacing:.15em}
+.who{display:flex;align-items:center;gap:12px;background:#f4ebdf;border-radius:14px;padding:12px 14px}
+.who b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.who span{font-size:14px;color:var(--mute)}
+.who .link{margin-left:auto;padding:6px 2px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:15px;font-weight:400;line-height:1.4;margin:0;cursor:pointer}
+.consent input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--choc)}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{text-align:center;padding-top:20px}
+.tick{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:var(--tan);display:grid;place-items:center}
+.done h2{font:700 34px/1.1 "Barlow Condensed",sans-serif;margin:0 0 10px}
+.done p{font-size:17px;color:var(--mute);margin:0 0 22px}
+.done .go{margin-bottom:8px}
+/* membership card */
+.mcard{position:relative;aspect-ratio:1.586;border-radius:18px;background:radial-gradient(120% 90% at 100% 0,#6a4430 0,var(--choc) 55%,#3a2216 100%);color:#f3e7d6;padding:20px 22px;display:flex;flex-direction:column;box-shadow:0 10px 28px rgba(74,44,29,.28);overflow:hidden}
+.mcard img{width:120px;height:auto}
+.mcard .mlogo{font:700 32px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:#d0a173}
+.mcard .mlbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#d0a173;margin-top:auto}
+.mcard .mname{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:2px 0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%}
+.mcard .mno{font:700 30px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em}
+.mcard .msince{font-size:13px;color:#d9c6ae;margin-top:4px}
+.mcard .qr{position:absolute;right:18px;bottom:18px;width:31%;aspect-ratio:1;background:#fffdf9;border-radius:10px;padding:6px}
+.mcard .qr svg{display:block;width:100%;height:100%}
+.cardWrap{display:grid;gap:14px}
+</style>
+</head>
+<body>
+<header class="band">
+ <img class="logo" id="logo" src="logo.png" alt="SOAK">
+ <h1 class="logoTxt" id="logoTxt" hidden>SOAK</h1>
+ <p id="tagline">Join the waitlist — we'll call you when your table is ready</p>
+</header>
+<main class="card"><div class="wrap">
+
+ <!-- 1 · mobile -->
+ <form id="fPhone" novalidate>
+  <h2 class="step">Your mobile number</h2>
+  <p class="hint">We'll text you a code to confirm it's you. This is also your SOAK membership.</p>
+  <div><label for="phone">Mobile number</label>
+   <input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" autocomplete="tel-national" required></div>
+  <p class="err" id="errPhone" role="alert"></p>
+  <button class="go" id="goPhone" type="submit">Send code</button>
+  <p class="note">Not an Indian number? Please see our host at the entrance.</p>
+ </form>
+
+ <!-- 2 · code -->
+ <form id="fCode" novalidate hidden>
+  <h2 class="step">Enter the code</h2>
+  <p class="hint" id="codeHint">We sent a 6-digit code to your mobile.</p>
+  <p class="test" id="testBox" hidden>Test mode — your code is <b id="testCode"></b></p>
+  <div><label for="code">6-digit code</label>
+   <input id="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required></div>
+  <p class="err" id="errCode" role="alert"></p>
+  <button class="go" id="goCode" type="submit">Verify</button>
+  <div class="row"><button class="link" id="changeNo" type="button">Change number</button><button class="link" id="resend" type="button" disabled>Resend code</button></div>
+ </form>
+
+ <!-- 3 · join -->
+ <form id="fJoin" novalidate hidden autocomplete="on">
+  <div class="who" id="whoBox" hidden><div><b id="whoName"></b><span id="whoNo"></span></div><button class="link" id="notMe" type="button">Not you?</button></div>
+  <h2 class="step" id="joinTitle" hidden>A few details, just once</h2>
+  <div id="nameBox"><label for="name">Full name</label><input id="name" type="text" maxlength="60" autocomplete="name"></div>
+  <div id="dobBox"><label for="dob">Date of birth</label><input id="dob" type="date"></div>
+  <div class="wheels">
+   <div class="wbox"><span class="lbl" id="lA">Guests aged 21+</span><div class="wheelWrap"><div class="wheel" id="wA" tabindex="0" role="spinbutton" aria-labelledby="lA" aria-valuemin="0" aria-valuemax="30"></div></div></div>
+   <div class="wbox"><span class="lbl" id="lK">Under 21</span><div class="wheelWrap"><div class="wheel" id="wK" tabindex="0" role="spinbutton" aria-labelledby="lK" aria-valuemin="0" aria-valuemax="30"></div></div></div>
+  </div>
+  <div class="total" id="total">2 guests in total</div>
+  <label class="consent" id="consentBox"><input id="consent" type="checkbox"><span>I agree to SOAK keeping my name, mobile number and date of birth for my membership and age checks. Ask us anytime to delete them.</span></label>
+  <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
+  <p class="err" id="errJoin" role="alert"></p>
+  <button class="go" id="goJoin" type="submit">Join the waitlist</button>
+  <button class="link" id="myCard1" type="button" hidden>Show my membership card</button>
+ </form>
+
+ <!-- 4 · done -->
+ <section class="done" id="done" hidden aria-live="polite">
+  <div class="tick"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h2 id="doneTitle">You're on the list</h2>
+  <p id="doneText">Please stay close to the entrance — we'll call you when your table is ready.</p>
+  <button class="go" id="myCard2" type="button">Show my membership card</button>
+ </section>
+
+ <!-- membership card -->
+ <section class="cardWrap" id="vCard" hidden>
+  <div class="mcard" id="mcard">
+   <img id="mLogo" src="logo.png" alt="SOAK"><span class="mlogo" id="mLogoTxt" hidden>SOAK</span>
+   <span class="mlbl">Member</span>
+   <span class="mname" id="mName"></span>
+   <span class="mno" id="mNo"></span>
+   <span class="msince" id="mSince"></span>
+   <div class="qr" id="mQr" hidden></div>
+  </div>
+  <p class="note">Show this at the entrance. Tip: add this page to your home screen to find it quickly.</p>
+  <button class="go" id="cardBack" type="button">Back</button>
+ </section>
+
+</div></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+<script>
+{
+// Your Apps Script web app's /exec URL (Deploy → Manage deployments)
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbw4n0igoyMsjCyebHVyqOHTLb7XG2ZUlreQsBFhvSVWSVJnGaaWOyVygKTh5RX--4t4/exec';
+const MAX_GUESTS = 30, RESEND_SEC = 30;
+const $ = id => document.getElementById(id);
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
+
+// logo: falls back to the word SOAK until logo.png is uploaded next to this page
+[['logo', 'logoTxt'], ['mLogo', 'mLogoTxt']].forEach(([img, txt]) => {
+  const no = () => { $(img).hidden = true; $(txt).hidden = false; };
+  $(img).addEventListener('error', no);
+  if ($(img).complete && !$(img).naturalWidth) no();
+});
+
+function call(body) {
+  // text/plain keeps this a "simple" request, which Apps Script accepts from another site
+  return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(r => r.json());
+}
+function device() {
+  let d = store.get('soak_dev');
+  if (!d) { d = Math.random().toString(36).slice(2) + Date.now().toString(36); store.set('soak_dev', d); }
+  return d;
+}
+const views = ['fPhone', 'fCode', 'fJoin', 'done', 'vCard'];
+function show(id) { views.forEach(v => $(v).hidden = v !== id); window.scrollTo(0, 0); }
+function busy(btn, on, label) { btn.disabled = on; btn.textContent = label; }
+
+let S = { phone: '', token: store.get('soak_t'), me: null };   // me = member info from the server
+
+// ---- 1 · mobile → send code ----
+$('phone').addEventListener('input', e => { const d = e.target.value.replace(/\D/g, '').slice(0, 10); if (e.target.value !== d) e.target.value = d; });
+$('fPhone').addEventListener('submit', e => { e.preventDefault(); sendCode(false); });
+let resendT = null;
+function sendCode(again) {
+  const phone = $('phone').value.replace(/\D/g, '');
+  const err = again ? $('errCode') : $('errPhone');
+  err.textContent = '';
+  if (!/^[6-9]\d{9}$/.test(phone)) { $('errPhone').textContent = 'Please enter a valid 10-digit mobile number'; $('phone').focus(); return; }
+  if (!again) busy($('goPhone'), true, 'Sending…'); else $('resend').disabled = true;
+  call({ action: 'otpSend', phone, device: device() }).then(r => {
+    busy($('goPhone'), false, 'Send code');
+    if (!r || !r.ok) { err.textContent = (r && r.error) || 'Something went wrong — please try again'; if (again) startResend(); return; }
+    S.phone = phone;
+    $('codeHint').textContent = 'We sent a 6-digit code to ' + phone.slice(0, 5) + ' ' + phone.slice(5) + '.';
+    $('testBox').hidden = !r.testCode; $('testCode').textContent = r.testCode || '';
+    $('code').value = ''; $('errCode').textContent = again ? 'New code sent.' : '';
+    show('fCode'); $('code').focus(); startResend();
+  }).catch(() => { busy($('goPhone'), false, 'Send code'); err.textContent = 'No connection — please try again'; if (again) startResend(); });
+}
+function startResend() {
+  let n = RESEND_SEC; clearInterval(resendT);
+  const tick = () => { $('resend').disabled = n > 0; $('resend').textContent = n > 0 ? 'Resend code in ' + n + 's' : 'Resend code'; if (n-- <= 0) clearInterval(resendT); };
+  tick(); resendT = setInterval(tick, 1000);
+}
+$('resend').addEventListener('click', () => sendCode(true));
+$('changeNo').addEventListener('click', () => { clearInterval(resendT); show('fPhone'); $('phone').focus(); });
+
+// ---- 2 · code → verify ----
+$('code').addEventListener('input', e => { const d = e.target.value.replace(/\D/g, '').slice(0, 6); if (e.target.value !== d) e.target.value = d; if (d.length === 6) $('fCode').requestSubmit(); });
+$('fCode').addEventListener('submit', e => {
+  e.preventDefault();
+  const code = $('code').value.replace(/\D/g, '');
+  if (code.length !== 6) { $('errCode').textContent = 'Please enter the 6-digit code'; return; }
+  if ($('goCode').disabled) return;
+  busy($('goCode'), true, 'Checking…'); $('errCode').textContent = '';
+  call({ action: 'otpVerify', phone: S.phone, code }).then(r => {
+    busy($('goCode'), false, 'Verify');
+    if (!r || !r.ok) { $('errCode').textContent = (r && r.error) || 'Something went wrong — please try again'; $('code').select(); return; }
+    clearInterval(resendT);
+    S.token = r.token; store.set('soak_t', r.token);
+    openJoin(r);
+  }).catch(() => { busy($('goCode'), false, 'Verify'); $('errCode').textContent = 'No connection — please try again'; });
+});
+
+// ---- 3 · join ----
+function makeWheel(el, start, onChange) {
+  const item = () => el.firstElementChild.nextElementSibling.offsetHeight || 44;
+  el.innerHTML = '<div class="pad"></div>' + Array.from({ length: MAX_GUESTS + 1 }, (_, n) => '<div data-n="' + n + '">' + n + '</div>').join('') + '<div class="pad"></div>';
+  let value = start, t = null;
+  const mark = () => { el.querySelectorAll('[data-n]').forEach(d => d.classList.toggle('on', +d.dataset.n === value)); el.setAttribute('aria-valuenow', value); };
+  const read = () => Math.max(0, Math.min(MAX_GUESTS, Math.round(el.scrollTop / item())));
+  const set = (n, smooth) => { value = Math.max(0, Math.min(MAX_GUESTS, n)); el.scrollTo({ top: value * item(), behavior: smooth ? 'smooth' : 'auto' }); mark(); onChange(value); };
+  el.addEventListener('scroll', () => {
+    const n = read(); if (n !== value) { value = n; mark(); onChange(value); }
+    clearTimeout(t); t = setTimeout(() => { if (Math.abs(el.scrollTop - value * item()) > 1) el.scrollTo({ top: value * item(), behavior: 'smooth' }); }, 120);
+  }, { passive: true });
+  el.addEventListener('click', e => { const d = e.target.closest('[data-n]'); if (d) set(+d.dataset.n, true); });
+  el.addEventListener('keydown', e => {
+    if (e.key === 'ArrowUp') { e.preventDefault(); set(value - 1, true); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); set(value + 1, true); }
+  });
+  return { get: () => value, set: n => set(n, false) };
+}
+const count = { a: 2, k: 0 };
+function showTotal() { const t = count.a + count.k; $('total').textContent = t + (t === 1 ? ' guest' : ' guests') + ' in total'; }
+const wA = makeWheel($('wA'), count.a, v => { count.a = v; showTotal(); });
+const wK = makeWheel($('wK'), count.k, v => { count.k = v; showTotal(); });
+$('dob').max = new Date().toISOString().slice(0, 10);
+
+function openJoin(me) {
+  S.me = me;
+  const needs = me.needs || {};
+  $('whoBox').hidden = !me.member;
+  if (me.member) { $('whoName').textContent = me.name || 'Member'; $('whoNo').textContent = 'Member ' + me.id; }
+  $('joinTitle').hidden = me.member && !needs.name && !needs.dob;
+  $('joinTitle').textContent = me.member ? 'Just one more detail' : 'A few details, just once';
+  $('nameBox').hidden = me.member && !needs.name;
+  $('dobBox').hidden = me.member && !needs.dob;
+  $('consentBox').hidden = me.member && !needs.consent;
+  $('myCard1').hidden = !me.member;
+  $('errJoin').textContent = '';
+  show('fJoin');
+  requestAnimationFrame(() => { wA.set(count.a); wK.set(count.k); showTotal(); });
+}
+$('notMe').addEventListener('click', signOut);
+function signOut() { S = { phone: '', token: null, me: null }; store.set('soak_t', null); $('phone').value = ''; show('fPhone'); }
+
+$('fJoin').addEventListener('submit', e => {
+  e.preventDefault();
+  const me = S.me || {}, needs = me.needs || {};
+  const name = $('name').value.trim(), dob = $('dob').value;
+  $('errJoin').textContent = '';
+  if (!$('nameBox').hidden && !name) { $('errJoin').textContent = 'Please enter your name'; $('name').focus(); return; }
+  if (!$('dobBox').hidden && !dob) { $('errJoin').textContent = 'Please enter your date of birth'; $('dob').focus(); return; }
+  if (count.a + count.k < 1) { $('errJoin').textContent = 'Please add at least one guest'; return; }
+  if (!$('consentBox').hidden && !$('consent').checked) { $('errJoin').textContent = 'Please tick the box to agree'; return; }
+  busy($('goJoin'), true, 'Joining…');
+  call({ action: 'join', token: S.token, adults: count.a, under21: count.k,
+         name: $('nameBox').hidden ? '' : name, dob: $('dobBox').hidden ? '' : dob,
+         consent: !$('consentBox').hidden && $('consent').checked, website: $('website').value })
+    .then(r => {
+      busy($('goJoin'), false, 'Join the waitlist');
+      if (r && r.signedOut) { signOut(); $('errPhone').textContent = 'Please verify your number again'; return; }
+      if (!r || !r.ok) { $('errJoin').textContent = (r && r.error) || 'Something went wrong — please try again'; return; }
+      S.me = Object.assign({}, S.me, { member: true, id: r.id, name: r.name, first: r.first, since: r.since, needs: {} });
+      const first = r.first || name.split(' ')[0];
+      $('doneTitle').textContent = r.duplicate ? "You're already on the list, " + first
+        : r.isNew ? 'Welcome to SOAK, ' + first + '!' : 'Welcome back, ' + first + '!';
+      $('doneText').textContent = (r.isNew ? 'Your membership number is ' + r.id + '. ' : r.duplicate ? '' : "You're on the list. ") +
+        "Please stay close to the entrance — we'll call you when your table is ready.";
+      show('done');
+    })
+    .catch(() => { busy($('goJoin'), false, 'Join the waitlist'); $('errJoin').textContent = 'No connection — please try again'; });
+});
+
+// ---- membership card ----
+let cardFrom = 'done';
+function openCard(from) {
+  const me = S.me || {};
+  cardFrom = from;
+  $('mName').textContent = me.name || '';
+  $('mNo').textContent = me.id || '';
+  $('mSince').textContent = me.since ? 'Member since ' + me.since : '';
+  $('mQr').hidden = true;
+  try {
+    if (window.qrcode && me.id) { const q = qrcode(0, 'M'); q.addData('SOAK ' + me.id); q.make(); $('mQr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); $('mQr').hidden = false; }
+  } catch (e) {}
+  show('vCard');
+}
+$('myCard1').addEventListener('click', () => openCard('fJoin'));
+$('myCard2').addEventListener('click', () => openCard('done'));
+$('cardBack').addEventListener('click', () => show(cardFrom));
+
+// ---- start: a remembered phone skips the code ----
+show('fPhone');
+if (S.token) {
+  busy($('goPhone'), true, 'One moment…');
+  call({ action: 'session', token: S.token }).then(r => {
+    busy($('goPhone'), false, 'Send code');
+    if (r && r.ok) { S.phone = r.phone; openJoin(r); } else store.set('soak_t', null);
+  }).catch(() => busy($('goPhone'), false, 'Send code'));
+}
+}
+</script>
+</body>
+</html>
