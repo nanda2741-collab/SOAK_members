@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f5f0e6">
 <title>SOAK · Join the waitlist</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE friendly, quick: a guest at the door on their phone
    IDEA a membership you carry on your phone: verify once by SMS, then a chocolate card with the tan SOAK mark
@@ -64,17 +64,43 @@ input:focus-visible,button:focus-visible,.wheel:focus-visible,a:focus-visible{ou
 .done h2{font:700 34px/1.1 "Barlow Condensed",sans-serif;margin:0 0 10px}
 .done p{font-size:17px;color:var(--mute);margin:0 0 22px}
 .done .go{margin-bottom:8px}
-/* membership card */
-.mcard{position:relative;aspect-ratio:1.586;border-radius:18px;background:radial-gradient(120% 90% at 100% 0,#6a4430 0,var(--choc) 55%,#3a2216 100%);color:#f3e7d6;padding:20px 22px;display:flex;flex-direction:column;box-shadow:0 10px 28px rgba(74,44,29,.28);overflow:hidden}
-.mcard img{width:120px;height:auto}
-.mcard .mlogo{font:700 32px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:#d0a173}
-.mcard .mlbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#d0a173;margin-top:auto}
-.mcard .mname{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:2px 0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%}
-.mcard .mno{font:700 30px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em}
-.mcard .msince{font-size:13px;color:#d9c6ae;margin-top:4px}
-.mcard .qr{position:absolute;right:18px;bottom:18px;width:31%;aspect-ratio:1;background:#fffdf9;border-radius:10px;padding:6px}
-.mcard .qr svg{display:block;width:100%;height:100%}
+/* membership card — chocolate card, tan SOAK mark; tap to turn over */
 .cardWrap{display:grid;gap:14px}
+.flip{perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent;width:100%;max-width:420px;margin:0 auto}
+.flipIn{display:grid;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.flip.back .flipIn{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;position:relative;border-radius:18px;overflow:hidden;
+ background:radial-gradient(120% 90% at 100% 0,#6a4430 0,var(--choc) 55%,#3a2216 100%);color:#f3e7d6;padding:20px 22px;display:flex;flex-direction:column;box-shadow:0 10px 28px rgba(74,44,29,.28)}
+.sizer{grid-area:1/1;aspect-ratio:1.586;visibility:hidden}
+.face>*{flex-shrink:0}
+.faceBack{transform:rotateY(180deg);padding:16px 18px 12px}
+.cLogo{width:110px;height:auto}
+.cLogoTxt{font:700 30px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:#d0a173;margin:0}
+.club{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#f3e7d6;margin:8px 0 0;font-weight:700;line-height:1.3}
+.club small{display:block;font-size:9px;letter-spacing:.22em;color:#d0a173;font-weight:600;margin-top:2px}
+.mlbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#d0a173;margin-top:auto;padding-top:14px}
+.mname{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:2px 0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%}
+.mno{font:700 30px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em}
+.mdates{font-size:12.5px;color:#d9c6ae;margin-top:5px;line-height:1.35;max-width:64%}
+.mdates b{color:#f3e7d6;font-weight:600}
+.cQr{position:absolute;right:18px;bottom:18px;width:31%;aspect-ratio:1;background:#fffdf9;border-radius:10px;padding:6px}
+.cQr svg{display:block;width:100%;height:100%}
+.terms h3{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#d0a173;margin:0 0 6px;font-weight:700}
+.terms ol{margin:0;padding-left:16px;font-size:11.5px;line-height:1.32;color:#f3e7d6}
+.terms li{margin-bottom:2px}
+.signs{margin-top:auto;padding-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+.sg{text-align:center}
+.sg .v{display:flex;align-items:flex-end;justify-content:center;height:36px;border-bottom:1px solid rgba(243,231,214,.6);font:700 17px/1 "Barlow Condensed",sans-serif;padding-bottom:5px}
+.sg img{max-height:38px;max-width:100%;margin-bottom:-3px;filter:invert(1) brightness(1.6) sepia(.25)}
+.addr{font-size:9.5px;letter-spacing:.04em;text-align:center;color:#d9c6ae;margin:7px 0 0}
+.sg span{display:block;font-size:9.5px;letter-spacing:.14em;margin-top:5px;color:#d0a173;font-weight:600}
+.flipHint{font-size:14px;color:var(--mute);text-align:center;margin:0}
+.dobs{display:grid;grid-template-columns:1fr 1.3fr 1.2fr;gap:8px}
+select{width:100%;font:500 18px Barlow,sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;min-height:54px;padding:0 10px;-webkit-appearance:none;appearance:none;
+ background-image:linear-gradient(45deg,transparent 50%,#6f6157 50%),linear-gradient(135deg,#6f6157 50%,transparent 50%);background-position:calc(100% - 16px) 24px,calc(100% - 11px) 24px;background-size:5px 5px;background-repeat:no-repeat}
+select:focus-visible{outline:3px solid var(--choc);outline-offset:2px}
+select.unset{color:#9a8f86}
+.privacy{font-size:14px;color:var(--mute);text-align:center;margin:0}
 </style>
 </head>
 <body>
@@ -93,6 +119,7 @@ input:focus-visible,button:focus-visible,.wheel:focus-visible,a:focus-visible{ou
    <input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" autocomplete="tel-national" required></div>
   <p class="err" id="errPhone" role="alert"></p>
   <button class="go" id="goPhone" type="submit">Send code</button>
+  <p class="privacy">🔒 Your details stay with SOAK. We never share them or use them for marketing.</p>
   <p class="note">Not an Indian number? Please see our host at the entrance.</p>
  </form>
 
@@ -113,13 +140,18 @@ input:focus-visible,button:focus-visible,.wheel:focus-visible,a:focus-visible{ou
   <div class="who" id="whoBox" hidden><div><b id="whoName"></b><span id="whoNo"></span></div><button class="link" id="notMe" type="button">Not you?</button></div>
   <h2 class="step" id="joinTitle" hidden>A few details, just once</h2>
   <div id="nameBox"><label for="name">Full name</label><input id="name" type="text" maxlength="60" autocomplete="name"></div>
-  <div id="dobBox"><label for="dob">Date of birth</label><input id="dob" type="date"></div>
+  <div id="dobBox"><span class="lbl" id="dobL">Date of birth</span>
+   <div class="dobs" role="group" aria-labelledby="dobL">
+    <select id="dobD" aria-label="Day"><option value="">Day</option></select>
+    <select id="dobM" aria-label="Month"><option value="">Month</option></select>
+    <select id="dobY" aria-label="Year" class="unset"></select>
+   </div></div>
   <div class="wheels">
    <div class="wbox"><span class="lbl" id="lA">Guests aged 21+</span><div class="wheelWrap"><div class="wheel" id="wA" tabindex="0" role="spinbutton" aria-labelledby="lA" aria-valuemin="0" aria-valuemax="30"></div></div></div>
    <div class="wbox"><span class="lbl" id="lK">Under 21</span><div class="wheelWrap"><div class="wheel" id="wK" tabindex="0" role="spinbutton" aria-labelledby="lK" aria-valuemin="0" aria-valuemax="30"></div></div></div>
   </div>
   <div class="total" id="total">2 guests in total</div>
-  <label class="consent" id="consentBox"><input id="consent" type="checkbox"><span>I agree to SOAK keeping my name, mobile number and date of birth for my membership and age checks. Ask us anytime to delete them.</span></label>
+  <label class="consent" id="consentBox"><input id="consent" type="checkbox"><span>I agree to SOAK keeping my name, mobile number and date of birth for my membership and age checks only. They will never be sold, shared for marketing, or used to send me promotions. Ask us anytime to delete them.</span></label>
   <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
   <p class="err" id="errJoin" role="alert"></p>
   <button class="go" id="goJoin" type="submit">Join the waitlist</button>
@@ -136,14 +168,36 @@ input:focus-visible,button:focus-visible,.wheel:focus-visible,a:focus-visible{ou
 
  <!-- membership card -->
  <section class="cardWrap" id="vCard" hidden>
-  <div class="mcard" id="mcard">
-   <img id="mLogo" src="logo.png" alt="SOAK"><span class="mlogo" id="mLogoTxt" hidden>SOAK</span>
-   <span class="mlbl">Member</span>
-   <span class="mname" id="mName"></span>
-   <span class="mno" id="mNo"></span>
-   <span class="msince" id="mSince"></span>
-   <div class="qr" id="mQr" hidden></div>
+  <div class="flip" id="flip" role="button" tabindex="0" aria-label="Membership card — tap to turn over">
+   <div class="flipIn">
+    <div class="sizer" aria-hidden="true"></div>
+    <div class="face" id="faceFront">
+     <img class="cLogo" id="mLogo" src="logo.png" alt="SOAK"><p class="cLogoTxt" id="mLogoTxt" hidden>SOAK</p>
+     <p class="club">Spark Recreational Club<small>Temporary membership</small></p>
+     <span class="mlbl">Member</span>
+     <span class="mname" id="mName"></span>
+     <span class="mno" id="mNo"></span>
+     <span class="mdates">Member since <b id="mSince"></b><br>Valid until <b id="mUntil"></b></span>
+     <div class="cQr" id="mQr" hidden></div>
+    </div>
+    <div class="face faceBack" id="faceBack" aria-hidden="true">
+     <div class="terms"><h3>Terms of privilege</h3>
+      <ol>
+       <li>Issued under the Tamil Nadu Liquor Licence and Permit Rules, 1981, strictly for recreational club members.</li>
+       <li>Member facilities and refreshments are restricted to members and their accompanied guests.</li>
+       <li>Non-transferable. Confers no voting rights or permanent membership.</li>
+       <li>Management reserves the right to revoke the membership or deny entry at any point.</li>
+       <li>Valid for one year (Temporary membership)</li>
+      </ol></div>
+     <div class="signs">
+      <div class="sg"><div class="v" id="mIssued"></div><span>ISSUE DATE</span></div>
+      <div class="sg"><div class="v"><img src="signature.png" alt="Authorised signature" onerror="this.remove()"></div><span>AUTHORISED SIGNATURE</span></div>
+     </div>
+     <p class="addr">No. 4/240, MGR Road, Palavakkam, Chennai - 600041</p>
+    </div>
+   </div>
   </div>
+  <p class="flipHint" id="flipHint">Tap the card to see the back</p>
   <p class="note">Show this at the entrance. Tip: add this page to your home screen to find it quickly.</p>
   <button class="go" id="cardBack" type="button">Back</button>
  </section>
@@ -189,7 +243,7 @@ function sendCode(again) {
   const phone = $('phone').value.replace(/\D/g, '');
   const err = again ? $('errCode') : $('errPhone');
   err.textContent = '';
-  if (!/^[6-9]\d{9}$/.test(phone)) { $('errPhone').textContent = 'Please enter a valid 10-digit mobile number'; $('phone').focus(); return; }
+  if (!/^\d{10}$/.test(phone)) { $('errPhone').textContent = 'Please enter your 10-digit mobile number'; $('phone').focus(); return; }
   if (!again) busy($('goPhone'), true, 'Sending…'); else $('resend').disabled = true;
   call({ action: 'otpSend', phone, device: device() }).then(r => {
     busy($('goPhone'), false, 'Send code');
@@ -249,7 +303,23 @@ const count = { a: 2, k: 0 };
 function showTotal() { const t = count.a + count.k; $('total').textContent = t + (t === 1 ? ' guest' : ' guests') + ' in total'; }
 const wA = makeWheel($('wA'), count.a, v => { count.a = v; showTotal(); });
 const wK = makeWheel($('wK'), count.k, v => { count.k = v; showTotal(); });
-$('dob').max = new Date().toISOString().slice(0, 10);
+// date of birth: day / month / year lists; the year list opens at 2005 (later years still allowed)
+const DOB_START_YEAR = 2005;
+(() => {
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  for (let d = 1; d <= 31; d++) $('dobD').add(new Option(d, d));
+  months.forEach((m, i) => $('dobM').add(new Option(m, i + 1)));
+  const now = new Date().getFullYear();
+  for (let y = now; y >= 1930; y--) $('dobY').add(new Option(y, y, false, y === DOB_START_YEAR));
+  $('dobY').addEventListener('change', () => $('dobY').classList.remove('unset'));
+})();
+function dobValue() {
+  const d = +$('dobD').value, m = +$('dobM').value, y = +$('dobY').value;
+  if (!d || !m || !y) return '';
+  const dt = new Date(y, m - 1, d);
+  if (dt.getMonth() !== m - 1 || dt > new Date()) return 'bad';
+  return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+}
 
 function openJoin(me) {
   S.me = me;
@@ -261,7 +331,7 @@ function openJoin(me) {
   $('nameBox').hidden = me.member && !needs.name;
   $('dobBox').hidden = me.member && !needs.dob;
   $('consentBox').hidden = me.member && !needs.consent;
-  $('myCard1').hidden = !me.member;
+  $('myCard1').hidden = !(me.member && me.valid);   // an expired membership renews when they join
   $('errJoin').textContent = '';
   show('fJoin');
   requestAnimationFrame(() => { wA.set(count.a); wK.set(count.k); showTotal(); });
@@ -272,10 +342,11 @@ function signOut() { S = { phone: '', token: null, me: null }; store.set('soak_t
 $('fJoin').addEventListener('submit', e => {
   e.preventDefault();
   const me = S.me || {}, needs = me.needs || {};
-  const name = $('name').value.trim(), dob = $('dob').value;
+  const name = $('name').value.trim(), dob = $('dobBox').hidden ? '' : dobValue();
   $('errJoin').textContent = '';
   if (!$('nameBox').hidden && !name) { $('errJoin').textContent = 'Please enter your name'; $('name').focus(); return; }
-  if (!$('dobBox').hidden && !dob) { $('errJoin').textContent = 'Please enter your date of birth'; $('dob').focus(); return; }
+  if (!$('dobBox').hidden && !dob) { $('errJoin').textContent = 'Please choose your day and month of birth'; $(!$('dobD').value ? 'dobD' : 'dobM').focus(); return; }
+  if (dob === 'bad') { $('errJoin').textContent = 'Please check your date of birth'; $('dobD').focus(); return; }
   if (count.a + count.k < 1) { $('errJoin').textContent = 'Please add at least one guest'; return; }
   if (!$('consentBox').hidden && !$('consent').checked) { $('errJoin').textContent = 'Please tick the box to agree'; return; }
   busy($('goJoin'), true, 'Joining…');
@@ -286,7 +357,8 @@ $('fJoin').addEventListener('submit', e => {
       busy($('goJoin'), false, 'Join the waitlist');
       if (r && r.signedOut) { signOut(); $('errPhone').textContent = 'Please verify your number again'; return; }
       if (!r || !r.ok) { $('errJoin').textContent = (r && r.error) || 'Something went wrong — please try again'; return; }
-      S.me = Object.assign({}, S.me, { member: true, id: r.id, name: r.name, first: r.first, since: r.since, needs: {} });
+      S.me = Object.assign({}, S.me, { member: true, id: r.id, name: r.name, first: r.first, since: r.since,
+                                       issued: r.issued, validUntil: r.validUntil, valid: r.valid, needs: {} });
       const first = r.first || name.split(' ')[0];
       $('doneTitle').textContent = r.duplicate ? "You're already on the list, " + first
         : r.isNew ? 'Welcome to SOAK, ' + first + '!' : 'Welcome back, ' + first + '!';
@@ -304,7 +376,10 @@ function openCard(from) {
   cardFrom = from;
   $('mName').textContent = me.name || '';
   $('mNo').textContent = me.id || '';
-  $('mSince').textContent = me.since ? 'Member since ' + me.since : '';
+  $('mSince').textContent = me.since || '';
+  $('mUntil').textContent = me.validUntil || '';
+  $('mIssued').textContent = me.issued || '';
+  setFlip(false);
   $('mQr').hidden = true;
   try {
     if (window.qrcode && me.id) { const q = qrcode(0, 'M'); q.addData('SOAK ' + me.id); q.make(); $('mQr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); $('mQr').hidden = false; }
@@ -314,9 +389,16 @@ function openCard(from) {
 $('myCard1').addEventListener('click', () => openCard('fJoin'));
 $('myCard2').addEventListener('click', () => openCard('done'));
 $('cardBack').addEventListener('click', () => show(cardFrom));
+function setFlip(b) { $('flip').classList.toggle('back', b); $('faceBack').setAttribute('aria-hidden', String(!b)); $('faceFront').setAttribute('aria-hidden', String(b));
+  $('flipHint').textContent = b ? 'Tap the card to see the front' : 'Tap the card to see the back'; }
+$('flip').addEventListener('click', () => setFlip(!$('flip').classList.contains('back')));
+$('flip').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFlip(!$('flip').classList.contains('back')); } });
 
 // ---- start: a remembered phone skips the code ----
+// Testing: open the page with ?new at the end of the link to forget the remembered phone and start fresh
+if (/[?&]new\b/.test(location.search)) { store.set('soak_t', null); S.token = null; history.replaceState(null, '', location.pathname); }
 show('fPhone');
+if (!S.token) call({ action: 'ping' }).catch(() => {});   // wakes the script so the next steps are quicker
 if (S.token) {
   busy($('goPhone'), true, 'One moment…');
   call({ action: 'session', token: S.token }).then(r => {
