@@ -46,6 +46,7 @@ input:focus-visible,button:focus-visible,.wheel:focus-visible,a:focus-visible{ou
 .err{color:#c2381c;font-weight:600;min-height:1.3em;margin:0}
 .go{font:700 19px Barlow,sans-serif;min-height:58px;border:0;border-radius:14px;background:var(--choc);color:#fff;cursor:pointer;width:100%}
 .go:disabled{opacity:.6}
+.go2{font:700 17px Barlow,sans-serif;min-height:54px;border:1.5px solid var(--choc);border-radius:14px;background:transparent;color:var(--choc);cursor:pointer;width:100%}
 .link{font:600 15px Barlow,sans-serif;background:none;border:0;color:var(--choc);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 4px;min-height:44px}
 .link:disabled{color:var(--mute);text-decoration:none;cursor:default}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -155,7 +156,7 @@ select.unset{color:#9a8f86}
   <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" type="text" tabindex="-1" autocomplete="off"></div>
   <p class="err" id="errJoin" role="alert"></p>
   <button class="go" id="goJoin" type="submit">Join the waitlist</button>
-  <button class="link" id="myCard1" type="button" hidden>Show my membership card</button>
+  <button class="go2" id="myCard1" type="button" hidden>Show my membership card</button>
  </form>
 
  <!-- 4 · done -->
@@ -331,7 +332,8 @@ function openJoin(me) {
   $('nameBox').hidden = me.member && !needs.name;
   $('dobBox').hidden = me.member && !needs.dob;
   $('consentBox').hidden = me.member && !needs.consent;
-  $('myCard1').hidden = !(me.member && me.valid);   // an expired membership renews when they join
+  // card button only for members who have finished registering (nothing left to fill in)
+  $('myCard1').hidden = !me.member || !!(needs.name || needs.dob || needs.consent);
   $('errJoin').textContent = '';
   show('fJoin');
   requestAnimationFrame(() => { wA.set(count.a); wK.set(count.k); showTotal(); });
@@ -377,7 +379,7 @@ function openCard(from) {
   $('mName').textContent = me.name || '';
   $('mNo').textContent = me.id || '';
   $('mSince').textContent = me.since || '';
-  $('mUntil').textContent = me.validUntil || '';
+  $('mUntil').textContent = me.valid ? me.validUntil : 'Expired, renews when you join';
   $('mIssued').textContent = me.issued || '';
   setFlip(false);
   $('mQr').hidden = true;
