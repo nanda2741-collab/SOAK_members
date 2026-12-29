@@ -46,6 +46,8 @@ input:focus-visible,button:focus-visible,.wheel:focus-visible,a:focus-visible{ou
 .err{color:#c2381c;font-weight:600;min-height:1.3em;margin:0}
 .go{font:700 19px Barlow,sans-serif;min-height:58px;border:0;border-radius:14px;background:var(--choc);color:#fff;cursor:pointer;width:100%}
 .go:disabled{opacity:.6}
+.failBox{background:#fdecea;border:1.5px solid #e3a59a;border-radius:14px;padding:14px;margin:0 0 16px;text-align:left;display:grid;gap:8px;color:#7a2416}
+.failBox span{font-size:15px}
 .go2{font:700 17px Barlow,sans-serif;min-height:54px;border:1.5px solid var(--choc);border-radius:14px;background:transparent;color:var(--choc);cursor:pointer;width:100%}
 .link{font:600 15px Barlow,sans-serif;background:none;border:0;color:var(--choc);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 4px;min-height:44px}
 .link:disabled{color:var(--mute);text-decoration:none;cursor:default}
@@ -164,6 +166,7 @@ select.unset{color:#9a8f86}
   <div class="tick"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
   <h2 id="doneTitle">You're on the list</h2>
   <p id="doneText">Please stay close to the entrance — we'll call you when your table is ready.</p>
+  <p class="failBox" id="failBox" hidden role="alert"><b>We couldn't add you to the list.</b><span id="failWhy"></span><button class="go" id="retry" type="button">Try again</button></p>
   <button class="go" id="myCard2" type="button">Show my membership card</button>
  </section>
 
@@ -178,7 +181,7 @@ select.unset{color:#9a8f86}
      <span class="mlbl">Member</span>
      <span class="mname" id="mName"></span>
      <span class="mno" id="mNo"></span>
-     <span class="mdates">Member since <b id="mSince"></b><br>Valid until <b id="mUntil"></b></span>
+     <span class="mdates">Member since <b id="mSince"></b><br>Valid until <b id="mUntil"></b><br><span id="mVisits">…</span></span>
      <div class="cQr" id="mQr" hidden></div>
     </div>
     <div class="face faceBack" id="faceBack" aria-hidden="true">
@@ -221,9 +224,10 @@ const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { 
   if ($(img).complete && !$(img).naturalWidth) no();
 });
 
-function call(body) {
-  // text/plain keeps this a "simple" request, which Apps Script accepts from another site
-  return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(r => r.json());
+function call(body, keep) {
+  // text/plain keeps this a "simple" request, which Apps Script accepts from another site.
+  // keepalive lets the sign-up finish even if the guest closes the page straight away.
+  return fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), keepalive: !!keep }).then(r => r.json());
 }
 function device() {
   let d = store.get('soak_dev');
@@ -351,24 +355,54 @@ $('fJoin').addEventListener('submit', e => {
   if (dob === 'bad') { $('errJoin').textContent = 'Please check your date of birth'; $('dobD').focus(); return; }
   if (count.a + count.k < 1) { $('errJoin').textContent = 'Please add at least one guest'; return; }
   if (!$('consentBox').hidden && !$('consent').checked) { $('errJoin').textContent = 'Please tick the box to agree'; return; }
-  busy($('goJoin'), true, 'Joining…');
-  call({ action: 'join', token: S.token, adults: count.a, under21: count.k,
-         name: $('nameBox').hidden ? '' : name, dob: $('dobBox').hidden ? '' : dob,
-         consent: !$('consentBox').hidden && $('consent').checked, website: $('website').value })
-    .then(r => {
-      busy($('goJoin'), false, 'Join the waitlist');
-      if (r && r.signedOut) { signOut(); $('errPhone').textContent = 'Please verify your number again'; return; }
-      if (!r || !r.ok) { $('errJoin').textContent = (r && r.error) || 'Something went wrong — please try again'; return; }
-      S.me = Object.assign({}, S.me, { member: true, id: r.id, name: r.name, first: r.first, since: r.since,
-                                       issued: r.issued, validUntil: r.validUntil, valid: r.valid, needs: {} });
-      const first = r.first || name.split(' ')[0];
-      $('doneTitle').textContent = r.duplicate ? "You're already on the list, " + first
-        : r.isNew ? 'Welcome to SOAK, ' + first + '!' : 'Welcome back, ' + first + '!';
-      $('doneText').textContent = (r.isNew ? 'Your membership number is ' + r.id + '. ' : r.duplicate ? '' : "You're on the list. ") +
-        "Please stay close to the entrance — we'll call you when your table is ready.";
-      show('done');
-    })
-    .catch(() => { busy($('goJoin'), false, 'Join the waitlist'); $('errJoin').textContent = 'No connection — please try again'; });
+  // show the confirmation straight away; the sign-up is sent in the background and the details fill in when it's saved
+  const body = { action: 'join', token: S.token, adults: count.a, under21: count.k,
+                 name: $('nameBox').hidden ? '' : name, dob: $('dobBox').hidden ? '' : dob,
+                 consent: !$('consentBox').hidden && $('consent').checked, website: $('website').value };
+  const first = (me.member ? me.first : '') || name.split(' ')[0] || '';
+  $('doneTitle').textContent = me.member ? 'Welcome back, ' + first + '!' : 'Welcome to SOAK, ' + first + '!';
+  $('doneText').textContent = (me.member ? "You're on the list. " : 'Getting your membership number… ') +
+    "Please stay close to the entrance — we'll call you when your table is ready.";
+  $('failBox').hidden = true;
+  $('myCard2').disabled = true; $('myCard2').textContent = 'Preparing your card…';
+  show('done');
+  sendJoin(body, first, 0);
+});
+
+let lastJoin = null;
+function sendJoin(body, first, attempt) {
+  lastJoin = { body, first };
+  call(body, true).then(r => {
+    if (r && r.signedOut) { signOut(); $('errPhone').textContent = 'Please verify your number again'; return; }
+    if (!r || !r.ok) {
+      // the details were refused (e.g. date of birth): back to the form to fix them
+      if (r && r.error && !/busy|try again/i.test(r.error)) { show('fJoin'); $('errJoin').textContent = r.error; return; }
+      return retryJoin(body, first, attempt, (r && r.error) || '');
+    }
+    S.me = Object.assign({}, S.me, { member: true, id: r.id, name: r.name, first: r.first, since: r.since,
+                                     issued: r.issued, validUntil: r.validUntil, valid: r.valid, needs: {} });
+    const f = r.first || first;
+    $('doneTitle').textContent = r.duplicate ? "You're already on the list, " + f
+      : r.isNew ? 'Welcome to SOAK, ' + f + '!' : 'Welcome back, ' + f + '!';
+    $('doneText').textContent = (r.isNew ? 'Your membership number is ' + r.id + '. ' : r.duplicate ? '' : "You're on the list. ") +
+      "Please stay close to the entrance — we'll call you when your table is ready.";
+    $('failBox').hidden = true; $('myCard2').hidden = false;
+    $('myCard2').disabled = false; $('myCard2').textContent = 'Show my membership card';
+  }).catch(() => retryJoin(body, first, attempt, 'No connection.'));
+}
+function retryJoin(body, first, attempt, why) {
+  if (attempt < 2) { setTimeout(() => sendJoin(body, first, attempt + 1), 1500 * (attempt + 1)); return; }
+  $('doneTitle').textContent = 'Almost there';
+  $('doneText').textContent = '';
+  $('failWhy').textContent = ' ' + (why || 'Something went wrong.') + ' Please try again, or ask our host at the entrance.';
+  $('failBox').hidden = false;
+  $('myCard2').hidden = true;
+}
+$('retry').addEventListener('click', () => {
+  if (!lastJoin) return;
+  $('failBox').hidden = true; $('myCard2').hidden = false;
+  $('doneTitle').textContent = 'Adding you to the list…';
+  sendJoin(lastJoin.body, lastJoin.first, 0);
 });
 
 // ---- membership card ----
@@ -381,6 +415,13 @@ function openCard(from) {
   $('mSince').textContent = me.since || '';
   $('mUntil').textContent = me.valid ? me.validUntil : 'Expired, renews when you join';
   $('mIssued').textContent = me.issued || '';
+  // seated visits: loaded when the card opens (only visits where our host marked the guest seated)
+  const vis = n => { $('mVisits').innerHTML = '<b>' + n + '</b> ' + (n === 1 ? 'visit' : 'visits'); };
+  if (me.visits != null) vis(me.visits); else $('mVisits').textContent = '…';
+  if (S.token) call({ action: 'card', token: S.token }).then(r => {
+    if (r && r.ok) { me.visits = r.visits; vis(r.visits); }
+    else if (me.visits == null) $('mVisits').textContent = '—';
+  }).catch(() => { if (me.visits == null) $('mVisits').textContent = '—'; });
   setFlip(false);
   $('mQr').hidden = true;
   try {
